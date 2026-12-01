@@ -8,7 +8,7 @@ async function request(url,  options = {}) {
     response = await fetch(url, {
       ...options,
       headers: {
-        'Content-Type': 'aplication/json',
+        'Content-Type': 'application/json',
         ...options.headers,
       },
     })
