@@ -27,6 +27,8 @@ const ShowTasks = () => {
     
   }, [])
 
+  //console.log(tasks); datos despues de funcion .json() (utilizables)
+  
   const isEmpty = !loading && tasks.length === 0
 
   return (
@@ -40,7 +42,7 @@ const ShowTasks = () => {
       <ErrorAlert message={error} />
       
       {/* Cargando */}
-      {/* {loading && <Loading message="Cargando tareas desde la API..." />} */}
+      {loading && <Loading message="Cargando tareas desde la API..." />}
       
       {/* La API no tiene datos: No hay tareas registradas */}
       {isEmpty && <p className="alert alert-info">No hay tareas registradas</p>}
