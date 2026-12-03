@@ -41,7 +41,6 @@ const TaskForm = ({
         
         <label className="form-field">Tarea</label>
         <input
-          type="text"
           className="form-control"
           value={title}
           onChange={ (e) => setTitle(e.target.value) }
@@ -63,7 +62,7 @@ const TaskForm = ({
           <button className={`btn ${buttonClass}`} disabled={submiting}>
             {submiting ? submittingLabel : submitLabel}
           </button>
-          <Link to="/task" className="btn btn-outline-secondary" >Cancelar</Link>
+          <Link to="/tasks" className="btn btn-outline-secondary" >Cancelar</Link>
         </div>
 
       </form>

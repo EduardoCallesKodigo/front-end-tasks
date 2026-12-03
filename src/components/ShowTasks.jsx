@@ -28,6 +28,18 @@ const ShowTasks = () => {
   }, [])
 
   //console.log(tasks); datos despues de funcion .json() (utilizables)
+
+  const handleDelete = async (id) => {
+
+    try {
+      setError(null)
+      await deleteTask(id)
+
+      setTasks( (prev) => prev.filter( (task) => task.id != id ) )
+    } catch (err) {
+      setError(err.message)
+    }
+  }
   
   const isEmpty = !loading && tasks.length === 0
 
@@ -59,7 +71,7 @@ const ShowTasks = () => {
           </thead>
           <tbody>
             { tasks.map( (task) => (
-              <TaskRow key={task.id} task={task} />
+              <TaskRow key={task.id} task={task} onDelete={handleDelete} />
             ) ) }
           </tbody>
         </table>
